@@ -1,0 +1,81 @@
+CNN-Based Detection of Diabetic Retinopathy from Retinal Images.
+
+Retinal Image
+      ↓
+Resize
+      ↓
+Normalize
+      ↓
+Contrast Enhancement
+      ↓
+Data Augmentation
+      ↓
+CNN (ResNet / EfficientNet)
+      ↓
+Prediction
+
+Suppose your dataset has 500 brain MRI images.
+Augmentation pipeline:
+
+Original MRI
+      ↓
+Rotation
+      ↓
+Zoom
+      ↓
+Brightness
+      ↓
+Gaussian Noise
+      ↓
+Contrast
+      ↓
+Training Dataset
+
+
+Kernel:
+Feature Map
+It highlights useful information.
+
+Examples:
+Edges
+Corners
+Texture
+Patterns
+
+CNN uses many kernels: Detect Horizontal Edges, Detect Vertical Edges, Detect Diagonal Edges, Detect Curves,
+Output Size Formula
+
+Output= ((N−K+2P)/S)  + 1
+N = Image size
+K = Kernel size
+P = Padding
+S = Stride
+
+Real CNN Example:
+Input
+
+224 × 224 × 3
+↓
+Convolution
+↓
+Feature Maps
+
+224 × 224 × 64
+↓
+Convolution
+↓
+112 × 112 × 128
+↓
+Convolution
+↓
+56 × 56 × 256
+↓
+Convolution
+↓
+High-level features
+	​
+OpenCV -> Human designs kernel.    
+CNN: CNN learns kernel
+
+Note: A convolution is simply a small matrix (kernel) sliding across an image, performing element-wise multiplication and summation to produce a feature map.
+
